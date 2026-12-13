@@ -8,7 +8,6 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
-import numpy as np
 from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.config import get_config, get_store
 from langgraph.types import interrupt
@@ -709,6 +708,17 @@ def analyze_batch_node(state: BatchWorkerState) -> dict[str, Any]:
     return {"batch_analyses": [result]}
 
 
+def _percentile(sorted_vals: list[float], p: float) -> float:
+    """Compute linear-interpolated percentile (0-100) without requiring numpy."""
+    n = len(sorted_vals)
+    if n == 1:
+        return sorted_vals[0]
+    k = (n - 1) * (p / 100.0)
+    f = int(k)
+    c = min(f + 1, n - 1)
+    return sorted_vals[f] + (k - f) * (sorted_vals[c] - sorted_vals[f])
+
+
 def synthesize_brief_node(state: ScoutState) -> dict[str, Any]:
     """Step 5: Merge batch results, persist user preferences to Store, and generate MarketBrief."""
     req = state["request"]
@@ -750,16 +760,16 @@ def synthesize_brief_node(state: ScoutState) -> dict[str, Any]:
 
     disclosed_share = round((disclosed_count / denom) * 100, 1) if total_postings else 0.0
     if all_salaries:
-        arr = np.array(all_salaries, dtype=float)
+        s_sorted = sorted(float(x) for x in all_salaries)
         comp_metrics = CompensationMetrics(
             currency=req.currency,
             disclosed_count=disclosed_count,
             disclosed_share_pct=disclosed_share,
-            min_salary=round(float(np.min(arr)), 0),
-            p25_salary=round(float(np.percentile(arr, 25)), 0),
-            median_salary=round(float(np.median(arr)), 0),
-            p75_salary=round(float(np.percentile(arr, 75)), 0),
-            max_salary=round(float(np.max(arr)), 0),
+            min_salary=round(s_sorted[0], 0),
+            p25_salary=round(_percentile(s_sorted, 25), 0),
+            median_salary=round(_percentile(s_sorted, 50), 0),
+            p75_salary=round(_percentile(s_sorted, 75), 0),
+            max_salary=round(s_sorted[-1], 0),
         )
     else:
         comp_metrics = CompensationMetrics(
