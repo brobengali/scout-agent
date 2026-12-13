@@ -19,7 +19,11 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Next.js frontend
+# Next.js frontend & Vercel
 frontend/node_modules/
 frontend/.next/
 frontend/out/
+.vercel
+
+.vercel
+.env*
