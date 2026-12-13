@@ -627,8 +627,67 @@ def _compute_batch_deterministic_stats(
     return recent_7d, recent_30d, dict(employers), salaries, len(salaries)
 
 
+_SKILL_PATTERNS: tuple[tuple[str, str], ...] = (
+    ("Python", r"\bpython3?\b"),
+    ("SQL", r"\bsql\b"),
+    ("PostgreSQL", r"\bpostgre(?:sql|s)?\b"),
+    ("MySQL", r"\bmysql\b"),
+    ("MongoDB", r"\bmongodb\b"),
+    ("Redis", r"\bredis\b"),
+    ("Java", r"\bjava\b"),
+    ("Go", r"\b(?:golang|go)\b"),
+    ("TypeScript", r"\btypescript\b"),
+    ("JavaScript", r"\bjavascript\b"),
+    ("React", r"\breact(?:\.js|js)?\b"),
+    ("Node.js", r"\bnode(?:\.js|js)?\b"),
+    ("FastAPI", r"\bfastapi\b"),
+    ("Django", r"\bdjango\b"),
+    ("Flask", r"\bflask\b"),
+    ("Spring Boot", r"\bspring\s*boot\b"),
+    ("AWS", r"\b(?:aws|amazon web services)\b"),
+    ("Azure", r"\bazure\b"),
+    ("GCP", r"\b(?:gcp|google cloud)\b"),
+    ("Docker", r"\bdocker\b"),
+    ("Kubernetes", r"\b(?:kubernetes|k8s)\b"),
+    ("Terraform", r"\bterraform\b"),
+    ("Kafka", r"\bkafka\b"),
+    ("Spark", r"\b(?:pyspark|apache spark|spark)\b"),
+    ("Databricks", r"\bdatabricks\b"),
+    ("Snowflake", r"\bsnowflake\b"),
+    ("Airflow", r"\bairflow\b"),
+    ("dbt", r"\bdbt\b"),
+    ("Power BI", r"\bpower\s*bi\b"),
+    ("Tableau", r"\btableau\b"),
+    ("Excel", r"\bexcel\b"),
+    ("Looker", r"\blooker\b"),
+    ("ETL", r"\betl\b"),
+    ("Git", r"\bgit\b"),
+    ("CI/CD", r"\bci\s*/?\s*cd\b"),
+    ("REST API", r"\brest(?:ful)?\s*apis?\b"),
+    ("GraphQL", r"\bgraphql\b"),
+    ("Machine Learning", r"\bmachine learning\b"),
+    ("LLMs", r"\bllms?\b"),
+    ("PyTorch", r"\bpytorch\b"),
+    ("TensorFlow", r"\btensorflow\b"),
+    ("Pandas", r"\bpandas\b"),
+    ("C++", r"c\+\+"),
+    ("C#", r"c#"),
+)
+
+
+def _extract_skills_deterministic(postings: list[NormalizedPosting]) -> dict[str, int]:
+    """Count canonical skills accurately across every posting (at most once per posting)."""
+    counts: Counter[str] = Counter()
+    for p in postings:
+        text = f"{p.title} {p.description_snippet}".lower()
+        for skill_name, pattern in _SKILL_PATTERNS:
+            if re.search(pattern, text):
+                counts[skill_name] += 1
+    return dict(counts)
+
+
 def analyze_batch_node(state: BatchWorkerState) -> dict[str, Any]:
-    """Step 4b: Parallel Send worker that extracts skills via LLM and verifies counts in Python."""
+    """Step 4b: Parallel Send worker combining deterministic skill counts with LLM extraction."""
     batch_idx = state["batch_index"]
     postings = state["postings"]
     role = state["role"]
@@ -636,13 +695,14 @@ def analyze_batch_node(state: BatchWorkerState) -> dict[str, Any]:
     recent_7d, recent_30d, employers, salaries, disclosed_count = _compute_batch_deterministic_stats(
         postings
     )
+    det_skills = _extract_skills_deterministic(postings)
 
     compact_rows = [
         {
             "i": idx,
             "title": sanitize_external_posting_text(p.title, 160),
             "company": sanitize_external_posting_text(p.company, 120),
-            "snippet": sanitize_external_posting_text(p.description_snippet, 350),
+            "snippet": sanitize_external_posting_text(p.description_snippet, 500),
         }
         for idx, p in enumerate(postings)
     ]
@@ -672,26 +732,15 @@ def analyze_batch_node(state: BatchWorkerState) -> dict[str, Any]:
         raw_skills = llm_res.skill_counts
         notes = llm_res.batch_notes
     except Exception as exc:
-        # Deterministic keyword skill extraction fallback when LLM quota/rate-limit is hit
         raw_skills = {}
-        fallback_vocab = (
-            "SQL", "Python", "Power BI", "Tableau", "Excel", "PostgreSQL", "Postgres",
-            "AWS", "Azure", "GCP", "Docker", "Kubernetes", "React", "TypeScript",
-            "JavaScript", "Node.js", "Java", "Spark", "Databricks", "Snowflake", "ETL", "Looker",
-        )
-        for p in postings:
-            text = f"{p.title} {p.description_snippet}".lower()
-            for kw in fallback_vocab:
-                if re.search(rf"\b{re.escape(kw.lower())}\b", text):
-                    raw_skills[kw] = raw_skills.get(kw, 0) + 1
         notes = f"Deterministic skill fallback used on batch {batch_idx}: {redact_secrets(str(exc))[:120]}"
 
-    # Canonicalize & cap skill counts at len(postings)
-    merged_skills: Counter[str] = Counter()
+    # Merge deterministic scan + LLM extraction (taking max per skill so small LLMs don't undercount batches)
+    merged_skills: Counter[str] = Counter(det_skills)
     for sk, cnt in raw_skills.items():
         canon = canonicalize_skill(sk)
         if canon:
-            merged_skills[canon] += int(cnt)
+            merged_skills[canon] = max(merged_skills[canon], int(cnt))
     capped_skills = {k: min(v, len(postings)) for k, v in merged_skills.items()}
 
     result = BatchAnalysisResult(

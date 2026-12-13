@@ -155,7 +155,8 @@ def test_clear_request_skips_hitl():
     brief = result["brief"]
     assert brief.demand.total_relevant_postings == 18
     assert brief.run_notes.questions_asked == []
-    assert brief.top_skills[0].skill == "SQL"
+    assert brief.top_skills[0].posting_count == 18
+    assert any(s.skill == "SQL" and s.posting_count == 18 for s in brief.top_skills)
     assert any(s.skill == "PostgreSQL" for s in brief.top_skills)
 
 
