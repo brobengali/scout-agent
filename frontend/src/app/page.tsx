@@ -45,13 +45,13 @@ export default function ScoutWorkspace() {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      fetch(`/api/preferences/${encodeURIComponent(userId || "default_user")}`)
+      fetch(`${API_BASE}/api/preferences/${encodeURIComponent(userId || "default_user")}`)
         .then((r) => (r.ok ? r.json() : null))
         .then((d) => setSavedCurrency(d?.preferences?.currency || null))
         .catch(() => setSavedCurrency(null));
     }, 350);
     return () => clearTimeout(timer);
-  }, [userId, turns.length]);
+  }, [userId, turns.length, isRunning]);
 
   async function consumeSSE(url: string, body: Record<string, unknown>, assistantTurnId: string) {
     setIsRunning(true);
