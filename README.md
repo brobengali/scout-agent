@@ -19,7 +19,7 @@ Talent Market Scout is an AI agent built with **LangGraph** and **LangChain**. Y
 
 ### 1. Clone the repo and install Python dependencies
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/brobengali/scout-agent.git
 cd scout-agent
 
 python -m venv .venv
