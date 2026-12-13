@@ -1,0 +1,25 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+.venv/
+venv/
+
+# Assessment PDF / local scratch
+*.pdf
+.DS_Store
+Thumbs.db
+
+# Next.js frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/

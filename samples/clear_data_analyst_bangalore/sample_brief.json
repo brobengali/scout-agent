@@ -1,0 +1,166 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "currency": "INR",
+  "summary": "The market for Data Analyst roles in Bangalore shows robust demand with 49 total relevant postings and 17 posted in the last 7 days. Pay transparency remains low with only 12.2 percent of postings disclosing salary details, and core technical competencies center on Power BI and SQL.",
+  "demand": {
+    "total_relevant_postings": 49,
+    "recent_7d": 17,
+    "recent_30d": 49,
+    "top_employers": [
+      {
+        "company": "Eurofins GSC IT DC",
+        "count": 3
+      },
+      {
+        "company": "Smiths Detection",
+        "count": 2
+      },
+      {
+        "company": "Euromonitor",
+        "count": 2
+      },
+      {
+        "company": "HyrHub",
+        "count": 2
+      },
+      {
+        "company": "Labcorp",
+        "count": 2
+      },
+      {
+        "company": "India’s first online school",
+        "count": 1
+      },
+      {
+        "company": "ascendion",
+        "count": 1
+      },
+      {
+        "company": "Gururo",
+        "count": 1
+      },
+      {
+        "company": "IBM",
+        "count": 1
+      },
+      {
+        "company": "CertifyOS",
+        "count": 1
+      }
+    ]
+  },
+  "compensation": {
+    "currency": "INR",
+    "period": "annual",
+    "disclosed_count": 6,
+    "disclosed_share_pct": 12.2,
+    "min_salary": 600000.0,
+    "p25_salary": 1100000.0,
+    "median_salary": 1275000.0,
+    "p75_salary": 1562500.0,
+    "max_salary": 1950000.0
+  },
+  "top_skills": [
+    {
+      "skill": "Power BI",
+      "posting_count": 3,
+      "share_pct": 6.1
+    },
+    {
+      "skill": "SQL",
+      "posting_count": 2,
+      "share_pct": 4.1
+    },
+    {
+      "skill": "DAX",
+      "posting_count": 1,
+      "share_pct": 2.0
+    },
+    {
+      "skill": "Power Query",
+      "posting_count": 1,
+      "share_pct": 2.0
+    },
+    {
+      "skill": "Databricks",
+      "posting_count": 1,
+      "share_pct": 2.0
+    },
+    {
+      "skill": "Tableau",
+      "posting_count": 1,
+      "share_pct": 2.0
+    },
+    {
+      "skill": "Python",
+      "posting_count": 1,
+      "share_pct": 2.0
+    },
+    {
+      "skill": "ETL",
+      "posting_count": 1,
+      "share_pct": 2.0
+    }
+  ],
+  "insights": [
+    {
+      "dimension": "Demand",
+      "claim": "Demand for Data Analysts in Bangalore is strong, driven by 49 total relevant postings over the recent period.",
+      "confidence": "High",
+      "evidence_count": 49,
+      "rationale": "Evidence count of 49 is greater than or equal to 15, meeting the High confidence threshold."
+    },
+    {
+      "dimension": "Compensation",
+      "claim": "Salary disclosures are sparse, with only 6 postings providing compensation data out of the total market.",
+      "confidence": "Medium",
+      "evidence_count": 6,
+      "rationale": "Evidence count of 6 falls within the 5-14 range, meeting the Medium confidence threshold."
+    },
+    {
+      "dimension": "Skills",
+      "claim": "Power BI is the leading technical skill required, featured in 3 postings.",
+      "confidence": "Low",
+      "evidence_count": 3,
+      "rationale": "Evidence count of 3 is less than 5, meeting the Low confidence threshold."
+    },
+    {
+      "dimension": "Skills",
+      "claim": "SQL is a key foundational requirement for the role, cited across 2 job postings.",
+      "confidence": "Low",
+      "evidence_count": 2,
+      "rationale": "Evidence count of 2 is less than 5, meeting the Low confidence threshold."
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Data Analyst",
+    "salary_band": "INR 1,100,000 - INR 1,562,500 annual",
+    "top_skills_to_lead": [
+      "Power BI",
+      "SQL",
+      "DAX",
+      "Power Query",
+      "Databricks",
+      "Tableau",
+      "Python",
+      "ETL"
+    ],
+    "job_description_notes": "Emphasize proficiency in Power BI and SQL, and consider disclosing the salary band to improve candidate attraction given the low market transparency of 12.2 percent."
+  },
+  "hiring_outlook": {
+    "rating": "Competitive",
+    "reason": "Active market competition with 49 postings and limited salary transparency requires employers to offer competitive compensation aligned with the median salary of INR 1,275,000."
+  },
+  "run_notes": {
+    "questions_asked": [],
+    "answers_given": [],
+    "postings_fetched_raw": 50,
+    "postings_analysed": 49,
+    "retries_used": 0,
+    "data_sources": [
+      "adzuna"
+    ],
+    "assumptions": []
+  }
+}

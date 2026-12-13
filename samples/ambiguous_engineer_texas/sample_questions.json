@@ -1,0 +1,12 @@
+{
+  "request": "Engineer, Texas",
+  "hitl_triggered": true,
+  "questions": [
+    "What specific engineering discipline are you hiring for (e.g., Software Engineer, Mechanical Engineer)?",
+    "Which specific city or metro area in Texas is this role located in, or is it fully remote?"
+  ],
+  "answers": [
+    "Software Engineer (Backend / Python)",
+    "Austin, TX"
+  ]
+}

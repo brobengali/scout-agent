@@ -1,0 +1,151 @@
+{
+  "role": "Software Engineer (Backend / Python)",
+  "location": "Austin, TX",
+  "currency": "USD",
+  "summary": "Market demand for Software Engineer (Backend / Python) in Austin, TX is supported by 17 total relevant postings with 100 percent pay transparency. Compensation ranges from a minimum of 105086 USD to a maximum of 227493 USD, centered around a median of 167500 USD. Top technical skill requirements include Java, Python, Node.js, and Angular.",
+  "demand": {
+    "total_relevant_postings": 17,
+    "recent_7d": 6,
+    "recent_30d": 16,
+    "top_employers": [
+      {
+        "company": "Charles Schwab",
+        "count": 2
+      },
+      {
+        "company": "Coinbase",
+        "count": 2
+      },
+      {
+        "company": "Trend Micro",
+        "count": 2
+      },
+      {
+        "company": "Oracle",
+        "count": 2
+      },
+      {
+        "company": "Self Financial",
+        "count": 1
+      },
+      {
+        "company": "Base Power Company",
+        "count": 1
+      },
+      {
+        "company": "PayPal",
+        "count": 1
+      },
+      {
+        "company": "Cisco",
+        "count": 1
+      },
+      {
+        "company": "Scadea Solutions Inc",
+        "count": 1
+      },
+      {
+        "company": "CrowdStrike",
+        "count": 1
+      }
+    ]
+  },
+  "compensation": {
+    "currency": "USD",
+    "period": "annual",
+    "disclosed_count": 17,
+    "disclosed_share_pct": 100.0,
+    "min_salary": 105086.0,
+    "p25_salary": 154443.0,
+    "median_salary": 167500.0,
+    "p75_salary": 187600.0,
+    "max_salary": 227493.0
+  },
+  "top_skills": [
+    {
+      "skill": "Java",
+      "posting_count": 2,
+      "share_pct": 11.8
+    },
+    {
+      "skill": "Python",
+      "posting_count": 1,
+      "share_pct": 5.9
+    },
+    {
+      "skill": "Node.js",
+      "posting_count": 1,
+      "share_pct": 5.9
+    },
+    {
+      "skill": "Angular",
+      "posting_count": 1,
+      "share_pct": 5.9
+    }
+  ],
+  "insights": [
+    {
+      "dimension": "Demand",
+      "claim": "Demand is active with 17 total relevant postings and 16 postings added in the recent 30 days.",
+      "confidence": "High",
+      "evidence_count": 17,
+      "rationale": "Evidence count of 17 meets the High confidence threshold of >= 15 supporting postings."
+    },
+    {
+      "dimension": "Compensation",
+      "claim": "Pay transparency is fully realized with all 17 postings disclosing salary details, showing a median salary of 167500 USD.",
+      "confidence": "High",
+      "evidence_count": 17,
+      "rationale": "Evidence count of 17 meets the High confidence threshold of >= 15 supporting postings."
+    },
+    {
+      "dimension": "Skills",
+      "claim": "Java is the most frequently cited skill, appearing in 2 postings.",
+      "confidence": "Low",
+      "evidence_count": 2,
+      "rationale": "Evidence count of 2 falls below the Low confidence threshold of < 5 supporting postings."
+    },
+    {
+      "dimension": "Skills",
+      "claim": "Python appears as a required skill in 1 posting.",
+      "confidence": "Low",
+      "evidence_count": 1,
+      "rationale": "Evidence count of 1 falls below the Low confidence threshold of < 5 supporting postings."
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Software Engineer (Backend / Python)",
+    "salary_band": "154443 USD - 187600 USD",
+    "top_skills_to_lead": [
+      "Java",
+      "Python",
+      "Node.js",
+      "Angular"
+    ],
+    "job_description_notes": "Highlight backend development expertise using Python and Java, and clearly state the competitive salary band between 154443 USD and 187600 USD to attract top talent in Austin, TX."
+  },
+  "hiring_outlook": {
+    "rating": "Favourable",
+    "reason": "100 percent pay transparency and strong active hiring volume provide a clear and advantageous recruiting environment."
+  },
+  "run_notes": {
+    "questions_asked": [
+      "What specific engineering discipline are you hiring for (e.g., Software Engineer, Mechanical Engineer)?",
+      "Which specific city or metro area in Texas is this role located in, or is it fully remote?"
+    ],
+    "answers_given": [
+      "Software Engineer (Backend / Python)",
+      "Austin, TX"
+    ],
+    "postings_fetched_raw": 17,
+    "postings_analysed": 17,
+    "retries_used": 0,
+    "data_sources": [
+      "adzuna"
+    ],
+    "assumptions": [
+      "Salaries are represented in USD on an annual basis.",
+      "Confidence thresholds strictly follow the provided distribution rules."
+    ]
+  }
+}

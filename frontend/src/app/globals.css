@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --sj-bg: #f7f6fa;
+  --sj-dot: #d9d5e2;
+  --sj-ink: #171717;
+  --sj-ink-e: #191a23;
+  --sj-muted: #525252;
+  --sj-faint: #8a8494;
+  --sj-purple: #8b5cf6;
+  --sj-purple-strong: #6d28d9;
+  --sj-lilac: #f3eefc;
+  --sj-lilac-2: #ebe5f5;
+  --sj-green: #10b981;
+  --sj-green-bg: #d0fae4;
+}
+
+body {
+  background-color: var(--sj-bg);
+  background-image: radial-gradient(var(--sj-dot) 1.2px, transparent 1.2px);
+  background-size: 20px 20px;
+  color: var(--sj-ink);
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.sj-card {
+  background: #ffffff;
+  border: 1.5px solid #191a23;
+  box-shadow: 3px 3px 0 #191a23;
+}
+
+.sj-card-soft {
+  background: #faf5fe;
+  border: 1.5px solid #191a23;
+  box-shadow: 2px 2px 0 #191a23;
+}
+
+.sj-btn {
+  border: 1.5px solid #191a23;
+  box-shadow: 2px 2px 0 #191a23;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+.sj-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #191a23;
+}
+
+.sj-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 #191a23;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d9d5e2;
+  border-radius: 9999px;
+}
