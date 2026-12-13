@@ -29,7 +29,6 @@ export default function ScoutWorkspace() {
     }
   }, []);
   const [savedCurrency, setSavedCurrency] = useState<string | null>(null);
-  const [requirePlanApproval, setRequirePlanApproval] = useState(false);
 
   const [turns, setTurns] = useState<ChatTurn[]>([]);
   const [threadId, setThreadId] = useState<string | null>(null);
@@ -173,7 +172,6 @@ export default function ScoutWorkspace() {
           query: text,
           thread_id: newTid,
           user_id: userId,
-          require_plan_approval: requirePlanApproval,
         },
         assistantId
       );
@@ -251,19 +249,6 @@ export default function ScoutWorkspace() {
                 </div>
               )}
             </div>
-
-            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border-[1.5px] border-[#191a23] bg-[#faf5fe] p-3">
-              <input
-                type="checkbox"
-                checked={requirePlanApproval}
-                onChange={(e) => setRequirePlanApproval(e.target.checked)}
-                className="mt-0.5 rounded border-[#191a23] text-[#8b5cf6] focus:ring-[#8b5cf6]"
-              />
-              <div>
-                <div className="font-bold text-[#171717]">Confirm Search Plan</div>
-                <div className="text-[11px] text-[#525252]">Review titles and location before searching</div>
-              </div>
-            </label>
           </div>
 
           <div className="mt-auto border-t-[1.5px] border-[#e6e2ec] pt-3 text-[11px] font-medium text-[#8a8494]">
