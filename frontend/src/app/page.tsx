@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowUp, Bot, Check, Compass, Loader2, PanelLeftClose, PanelLeftOpen, Plus, Sparkles, User } from "lucide-react";
+import { ArrowUp, Bot, Check, Compass, Loader2, PanelLeftClose, PanelLeftOpen, Plus, SlidersHorizontal, Sparkles, User } from "lucide-react";
 import { BriefCard } from "@/components/BriefCard";
 import { PlanReviewCard } from "@/components/PlanReviewCard";
 import type { ChatTurn, InterruptPayload } from "@/types/scout";
@@ -29,6 +29,7 @@ export default function ScoutWorkspace() {
     }
   }, []);
   const [savedCurrency, setSavedCurrency] = useState<string | null>(null);
+  const [requirePlanApproval, setRequirePlanApproval] = useState(false);
 
   const [turns, setTurns] = useState<ChatTurn[]>([]);
   const [threadId, setThreadId] = useState<string | null>(null);
@@ -172,6 +173,7 @@ export default function ScoutWorkspace() {
           query: text,
           thread_id: newTid,
           user_id: userId,
+          require_plan_approval: requirePlanApproval,
         },
         assistantId
       );
@@ -487,6 +489,19 @@ export default function ScoutWorkspace() {
                 }
                 className="max-h-36 flex-1 resize-none bg-transparent px-3 py-2 text-sm font-medium text-[#171717] placeholder-[#8a8494] focus:outline-none"
               />
+              <button
+                type="button"
+                onClick={() => setRequirePlanApproval((v) => !v)}
+                title="Review and edit the search plan before fetching jobs"
+                className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border-[1.5px] px-2.5 text-xs font-bold transition ${
+                  requirePlanApproval
+                    ? "border-[#191a23] bg-[#f3eefc] text-[#6d28d9] shadow-[2px_2px_0_#191a23]"
+                    : "border-[#e6e2ec] bg-[#f7f6fa] text-[#525252] hover:border-[#191a23] hover:text-[#171717]"
+                }`}
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Review plan</span>
+              </button>
               <button
                 onClick={() => handleSend()}
                 disabled={isRunning || !input.trim()}
