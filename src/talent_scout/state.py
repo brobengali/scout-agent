@@ -44,6 +44,7 @@ class ScoutState(TypedDict, total=False):
     clarifying_questions: list[str]
     clarifying_answers: list[str]
     search_plan: SearchPlan
+    reviewed_plan: SearchPlan | None
     retry_count: int
     postings: list[NormalizedPosting]
     raw_fetched_count: int

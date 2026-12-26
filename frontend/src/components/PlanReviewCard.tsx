@@ -20,6 +20,10 @@ export function PlanReviewCard({ plan, disabled, onSubmit }: PlanReviewCardProps
       <div className="text-xs font-bold uppercase tracking-wider text-[#6d28d9]">
         Review Search Plan
       </div>
+      <p className="mt-2 text-xs text-neutral-600">
+        If Exa is configured, submitting this plan also searches public career pages.
+        Keep personal details out of the search fields.
+      </p>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <label className="text-xs font-semibold text-[#525252]">Title Variants</label>

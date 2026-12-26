@@ -92,3 +92,31 @@ Every insight includes a confidence tag based on how many real postings support 
 - **Static exchange rates:** Multi-currency pay conversion uses a fixed USD lookup table in `src/talent_scout/config.py` instead of live daily FX rates.
 - **Public fallback skew:** When Adzuna keys are missing or exhausted, the no-key fallback APIs (Remotive, Arbeitnow, The Muse) lean toward remote tech roles, so local non-tech queries can return small samples.
 - **In-memory state:** `MemorySaver` and `InMemoryStore` keep paused threads and saved currency preferences in RAM; restarting the backend clears them.
+
+## Optional Exa career research
+
+Install the updated Python requirements. Create a key in the [Exa dashboard](https://dashboard.exa.ai/)
+and set `EXA_API_KEY` in the backend environment or the ignored root `.env` file.
+Restart the backend. Never put this key in frontend variables, chat or a commit.
+Leave it unset to keep the existing workflow. Before enabling paid calls on a public
+instance, restrict access and rate-limit requests at the gateway.
+
+Select **Review plan**, submit the original or edited plan, then open **Source Postings**.
+For the CLI, use:
+
+```bash
+PYTHONPATH=src python -m talent_scout.cli "Data Analyst, London" --review-plan
+```
+
+A reviewed run can make one Exa search, one live contents request for up to five URLs
+and one company search for the top possible job board match. These requests may consume
+credits. Exa receives search terms, target country, a hashed user ID and, if relevant,
+the employer name. Exa runs in Python after analysis. Gemini cannot call it directly.
+
+A fresh crawl confirms retrieval, not vacancy status. Results require a matching role
+and are ranked by matched terms including location, seniority and work mode.
+The date window guides search but is not a verified publication cutoff.
+Links to other boards are possible matches by employer, role and location on another host.
+Check the employer site before applying. ScoutAgent sends no applications.
+The audit notes report retrieval coverage or provider failure. Web results stay separate
+from job board counts, pay estimates and LLM prompts.

@@ -45,6 +45,7 @@ from talent_scout.schemas import (
     SkillCount,
 )
 from talent_scout.state import BatchWorkerState, ScoutState
+from talent_scout.tools.exa_jobs import research
 from talent_scout.tools.jobs_api import (
     COUNTRY_CURRENCY_MAP,
     deduplicate_postings,
@@ -412,7 +413,7 @@ def plan_search_node(state: ScoutState) -> dict[str, Any]:
             date_days=30,
             target_postings=40,
         )
-    return {"search_plan": plan, "assumptions": assumptions}
+    return {"search_plan": plan, "reviewed_plan": None, "assumptions": assumptions}
 
 
 def review_plan_hitl_node(state: ScoutState) -> dict[str, Any]:
@@ -451,9 +452,10 @@ def review_plan_hitl_node(state: ScoutState) -> dict[str, Any]:
         if updates:
             plan = plan.model_copy(update=updates)
             assumptions.append(f"User customized search plan before fetching: {list(updates.keys())}.")
-            return {"search_plan": plan, "assumptions": assumptions}
+            return {"search_plan": plan, "reviewed_plan": plan, "assumptions": assumptions}
 
-    return {"search_plan": plan}
+    approved = isinstance(resume_payload, dict) and resume_payload.get("approved") is True
+    return {"search_plan": plan, "reviewed_plan": plan if approved else None}
 
 
 def fetch_postings_node(state: ScoutState) -> dict[str, Any]:
@@ -947,6 +949,11 @@ def synthesize_brief_node(state: ScoutState) -> dict[str, Any]:
             ),
         )
 
+    store, user_id = _get_runtime_store_and_user()
+    pages, note = research(state.get("reviewed_plan"), req, postings, user_id)
+    if note:
+        assumptions.append(note)
+
     run_notes = RunNotes(
         questions_asked=state.get("clarifying_questions") or [],
         answers_given=state.get("clarifying_answers") or [],
@@ -958,6 +965,7 @@ def synthesize_brief_node(state: ScoutState) -> dict[str, Any]:
     )
 
     brief = MarketBrief(
+        career_pages=pages,
         role=req.role,
         location=req.location,
         currency=req.currency,
@@ -971,7 +979,6 @@ def synthesize_brief_node(state: ScoutState) -> dict[str, Any]:
         run_notes=run_notes,
     )
 
-    store, user_id = _get_runtime_store_and_user()
     if store is not None:
         store.put(
             ("preferences", user_id),

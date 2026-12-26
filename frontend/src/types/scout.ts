@@ -13,6 +13,15 @@ export interface Insight {
 }
 
 export interface MarketBrief {
+  career_pages?: Array<{
+    title: string;
+    url: string;
+    matches: string[];
+    excerpt: string;
+    related_url?: string | null;
+    company_url?: string | null;
+    company_context?: string | null;
+  }>;
   role: string;
   location: string;
   currency: string;

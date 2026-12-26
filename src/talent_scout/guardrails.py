@@ -74,6 +74,7 @@ def redact_secrets(text: str, extra_secrets: Iterable[str] = ()) -> str:
     # Redact configured environment secrets if present
     env_keys = (
         "GOOGLE_API_KEY",
+        "EXA_API_KEY",
         "ADZUNA_APP_ID",
         "ADZUNA_APP_KEY",
         "RAPIDAPI_KEY",

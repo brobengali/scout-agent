@@ -250,6 +250,24 @@ export function BriefCard({ brief, briefMarkdown, postings }: BriefCardProps) {
           </div>
         )}
 
+        {activeTab === "postings" && !!brief.career_pages?.length && (
+          <section className="mb-4 space-y-3 rounded-xl border border-violet-200 bg-violet-50 p-4 text-sm">
+            <h3 className="font-bold">Career pages found with Exa</h3>
+            <p>Ranked by matching terms. Check each opening before applying. These pages are excluded from market statistics.</p>
+            {brief.career_pages.map(page => (
+              <article key={page.url} className="rounded-lg bg-white p-3">
+                <a className="font-semibold text-violet-800 underline" href={page.url} target="_blank" rel="noopener noreferrer">{page.title} ↗</a>
+                <p className="my-1 text-xs text-violet-800">Matched {page.matches.join(" · ")}</p>
+                <p className="break-words">{page.excerpt}</p>
+                {page.company_url && <p className="my-2 break-words text-xs">
+                  <a href={page.company_url} target="_blank" rel="noopener noreferrer" className="font-semibold underline">Company source ↗</a> {page.company_context}
+                </p>}
+                {page.related_url && <a className="text-xs underline" href={page.related_url} target="_blank" rel="noopener noreferrer">Compare possible job board match ↗</a>}
+              </article>
+            ))}
+          </section>
+        )}
+
         {activeTab === "postings" && (
           <div className="max-h-80 overflow-auto rounded-xl border-[1.5px] border-[#191a23] bg-white">
             <table className="w-full min-w-[580px] text-left text-xs">

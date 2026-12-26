@@ -205,9 +205,20 @@ class BriefSynthesisLLM(BaseModel):
     additional_assumptions: list[str] = Field(default_factory=list)
 
 
+class CareerPage(BaseModel):
+    title: str
+    url: str
+    excerpt: str
+    matches: list[str]
+    related_url: str | None = None
+    company_url: str | None = None
+    company_context: str | None = None
+
+
 class MarketBrief(BaseModel):
     """Final structured Talent Market Brief deliverable (JSON + Markdown)."""
 
+    career_pages: list[CareerPage] = Field(default_factory=list)
     role: str
     location: str
     currency: str

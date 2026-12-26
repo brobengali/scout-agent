@@ -69,7 +69,11 @@ def run_cli(
                     expand=False,
                 )
             )
+            console.print("If configured, Exa will also search public career pages using this plan.")
             choice = console.input("[bold]Approve plan? (Enter=yes, 'e'=edit): [/bold]").strip().lower()
+            if choice not in {"", "y", "yes", "e"}:
+                console.print("Search cancelled.")
+                return
             if choice == "e":
                 new_titles = console.input("Title variants (comma-separated, blank to keep): ").strip()
                 new_loc = console.input("Location (blank to keep): ").strip()

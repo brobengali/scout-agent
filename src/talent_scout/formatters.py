@@ -91,4 +91,14 @@ def render_brief_markdown(brief: MarketBrief) -> str:
             lines.append(f"  - {a}")
 
     lines.append("")
+    if brief.career_pages:
+        lines.extend(["", "## Career pages found with Exa", "",
+                      "Ranked by matching terms. Confirm availability before applying.", ""])
+        for page in brief.career_pages:
+            lines.append(f"- <{page.url}>")
+            if page.company_url:
+                lines.append(f"  - Company source: <{page.company_url}>")
+            if page.related_url:
+                lines.append(f"  - Possible job board match: <{page.related_url}>")
+
     return "\n".join(lines)

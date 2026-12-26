@@ -252,10 +252,14 @@ def test_plan_edit_and_langgraph_store_memory():
         )
         assert paused["__interrupt__"][0].value["type"] == "plan_approval"
 
-        res1 = app.invoke(
-            Command(resume={"approved": False, "title_variants": "Analytics Engineer, BI Analyst", "date_days": 45}),
-            config=cfg1,
-        )
+        with patch("talent_scout.nodes.research", return_value=([], "Exa test")) as lookup:
+            res1 = app.invoke(
+                Command(resume={"approved": False, "title_variants": "Analytics Engineer, BI Analyst", "date_days": 45}),
+                config=cfg1,
+            )
+        lookup.assert_called_once()
+        assert lookup.call_args.args[0] == res1["reviewed_plan"]
+        assert res1["reviewed_plan"].title_variants == ["Analytics Engineer", "BI Analyst"]
         assert any("customized search plan" in a.lower() for a in res1["brief"].run_notes.assumptions)
 
         # Verify Store saved GBP preference for recruiter_1
